@@ -12,7 +12,7 @@
 <div class="stage">
   <aside class="playlist" id="playlist" aria-label="Calculator list">
     <div class="playlist-head">
-      <div class="playlist-title">🎧 Calculator Playlist</div>
+      <div class="playlist-title" id="playlistTitle">🎧 Calculator Playlist</div>
       <small id="playlistCount"></small>
     </div>
     <input class="playlist-search" id="search" type="search" placeholder="Search calculators… (mortgage, bmi, ohm)" aria-label="Search calculators" autocomplete="off">
@@ -30,6 +30,7 @@
         <button class="skin-dot" data-skin="neon" type="button" aria-label="Neon skin" title="Neon"></button>
         <button class="skin-dot" data-skin="retro" type="button" aria-label="Retro orange skin" title="Retro"></button>
         <button class="skin-dot" data-skin="dark" type="button" aria-label="Dark skin" title="Dark"></button>
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language / Cambiar idioma" title="English / Español"><span data-lang="en">EN</span><span class="lang-sep">|</span><span data-lang="es">ES</span></button>
         <button class="sound-btn" id="soundBtn" type="button" aria-label="Toggle button sounds" aria-pressed="true">🔊</button>
       </div>
     </div>
@@ -56,10 +57,11 @@
 <button class="playlist-toggle" id="playlistToggle" type="button" aria-label="Toggle calculator list">🎧 Calculators</button>
 
 <footer class="footer">
-  <p>Estimates only — not financial, medical, or engineering advice. HVAC sizing is a rough rule of thumb; a Manual J load calculation governs real installs.</p>
+  <p id="footerNote">Estimates only — not financial, medical, or engineering advice. HVAC sizing is a rough rule of thumb; a Manual J load calculation governs real installs.</p>
 </footer>
 
 <script src="calc-core.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 <script src="calcs-extra.js"></script>
 <script src="device.js"></script>

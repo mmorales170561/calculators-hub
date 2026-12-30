@@ -4,7 +4,7 @@ const xDiv=(a,b)=>b?a/b:0;
 const xGcd=(a,b)=>{a=Math.abs(Math.round(a));b=Math.abs(Math.round(b));while(b){const t=a%b;a=b;b=t;}return a||1;};
 const xClamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
 const xDate=s=>{const d=new Date(String(s)+'T12:00:00');return isNaN(d)?new Date():d;};
-const xFmtD=d=>d.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+const xFmtD=d=>d.toLocaleDateString((window.I18N&&I18N.lang==='es')?'es-MX':'en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
 const xAddD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+Math.round(n));return x;};
 const xErf=x=>{const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;};
 const xNormCdf=z=>0.5*(1+xErf(z/Math.SQRT2));

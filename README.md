@@ -15,11 +15,17 @@ and much more.
 
 - Live: https://leoport-calculators.vercel.app/ (deep link any calculator with
   `#/calc/<id>`, e.g. `#/calc/mortgage`)
+- **English / Español**: EN|ES switch on the device body, persisted in
+  localStorage, `?lang=es` deep links (e.g. `?lang=es#/calc/mortgage`),
+  browser-language auto-detect on first visit. All 182 calculators, playlist,
+  and UI translated in `i18n.js` (dictionary keyed by English source string;
+  add new strings there, missing ones fall back to English). Spanish mode
+  accepts decimal comma or point input; numbers/dates format per locale.
 - Live results as you type, sliders, physical keypad types into the focused
   field, keyboard arrows skip calculators, copy-result button.
 - Responsive for Windows, Mac, iPhone, and Android. No backend, no build step.
 - `calc-core.js` core formulas (Node-testable), `app.js` registry (80),
-  `calcs-extra.js` registry expansion (102), `device.js`/`device.css` device shell.
+  `calcs-extra.js` registry expansion (102), `device.js`/`device.css` device shell, `i18n.js` EN/ES dictionary.
 
 ## Run locally
 

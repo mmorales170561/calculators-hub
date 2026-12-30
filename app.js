@@ -1,9 +1,11 @@
 'use strict';
 const C = window.CalcCore;
 const $ = (s, el) => (el || document).querySelector(s);
-const money = n => isFinite(n) ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '—';
-const num2 = n => isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—';
-const num4 = n => isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '—';
+const LOC = () => (window.I18N && I18N.lang === 'es') ? 'es-MX' : 'en-US';
+const T = s => window.I18N ? I18N.t(s) : s;
+const money = n => isFinite(n) ? n.toLocaleString(LOC(), { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' }) : '—';
+const num2 = n => isFinite(n) ? n.toLocaleString(LOC(), { maximumFractionDigits: 2 }) : '—';
+const num4 = n => isFinite(n) ? n.toLocaleString(LOC(), { maximumFractionDigits: 4 }) : '—';
 const pct = n => isFinite(n) ? num2(n) + '%' : '—';
 
 /* field: {id,label,type:'number'|'select'|'date',def,step,min,max,slider:[min,max,step],options:[[val,label]],hint} */
@@ -543,11 +545,11 @@ function numberToWords(n){
 /* ---------- custom calculators (mounted by device.js) ---------- */
 function mountScientific(show){
   $('#customInputs').innerHTML=`
-   <input class="sci-display" id="sciDisp" value="" aria-label="Expression" placeholder="0">
+   <input class="sci-display" id="sciDisp" value="" aria-label="${T('Expression')}" placeholder="0">
    <div class="sci-grid">${['C','(',')','⌫','÷','7','8','9','×','√','4','5','6','−','x²','1','2','3','+','xʸ',
      '0','.','π','e','=','sin','cos','tan','ln','log'].map(k=>
      `<button type="button" data-k="${k}" class="${'÷×−+='.includes(k)?'op':''}">${k}</button>`).join('')}</div>
-   <p class="note">Trig uses degrees. You can also type an expression and press Enter.</p>`;
+   <p class="note">${T('Trig uses degrees. You can also type an expression and press Enter.')}</p>`;
   const disp=$('#sciDisp');
   const evaluate=()=>{
     let expr=disp.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
@@ -580,13 +582,13 @@ function mountGpa(show){
   const grades=[['A',4],['A−',3.7],['B+',3.3],['B',3],['B−',2.7],['C+',2.3],['C',2],['C−',1.7],['D+',1.3],['D',1],['F',0]];
   let rows=[{credits:3,points:4},{credits:3,points:3},{credits:4,points:3.7},{credits:3,points:3.3}];
   const draw=()=>{
-    $('#customInputs').innerHTML=rows.map((r,i)=>`<div class="field"><label>Course ${i+1}</label>
+    $('#customInputs').innerHTML=rows.map((r,i)=>`<div class="field"><label>${T('Course')} ${i+1}</label>
       <div style="display:flex;gap:8px">
-      <input type="number" data-cr="${i}" value="${r.credits}" min="0" step="0.5" aria-label="Credits course ${i+1}" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)">
-      <select data-gr="${i}" aria-label="Grade course ${i+1}" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)">
+      <input type="number" data-cr="${i}" value="${r.credits}" min="0" step="0.5" aria-label="${T('Credits course')} ${i+1}" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)">
+      <select data-gr="${i}" aria-label="${T('Grade course')} ${i+1}" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)">
       ${grades.map(g=>`<option value="${g[1]}"${g[1]===r.points?' selected':''}>${g[0]} (${g[1]})</option>`).join('')}</select>
-      <button type="button" class="btn btn-ghost" data-del="${i}" aria-label="Remove course ${i+1}">✕</button></div></div>`).join('')
-      +'<div class="btn-row"><button type="button" class="btn btn-ghost" id="addCourse">+ Add course</button></div>';
+      <button type="button" class="btn btn-ghost" data-del="${i}" aria-label="${T('Remove course')} ${i+1}">✕</button></div></div>`).join('')
+      +'<div class="btn-row"><button type="button" class="btn btn-ghost" id="addCourse">+ ' + T('Add course') + '</button></div>';
     const upd=()=>{const r=C.gpa(rows);show({main:['GPA',num2(r.gpa)],rows:[['Total credits',r.credits],
       ['Standing',r.gpa>=3.5?"Dean's list range":r.gpa>=3?'Good standing':r.gpa>=2?'Satisfactory':'At risk']]});};
     document.querySelectorAll('[data-cr]').forEach(el=>el.addEventListener('input',()=>{rows[+el.dataset.cr].credits=parseFloat(el.value)||0;upd();}));
@@ -609,14 +611,14 @@ function mountConverter(show){
   const draw=()=>{
     const units=groups[cat][1];
     $('#customInputs').innerHTML=`
-     <div class="field"><label for="cvCat">Category</label><select id="cvCat">
-       ${Object.keys(groups).map(k=>`<option value="${k}"${k===cat?' selected':''}>${groups[k][0]}</option>`).join('')}</select></div>
-     <div class="field"><label for="cvVal">Value</label><input id="cvVal" type="number" inputmode="decimal" value="1" step="any"></div>
-     <div class="field"><label for="cvFrom">From</label><select id="cvFrom">
+     <div class="field"><label for="cvCat">${T('Category')}</label><select id="cvCat">
+       ${Object.keys(groups).map(k=>`<option value="${k}"${k===cat?' selected':''}>${T(groups[k][0])}</option>`).join('')}</select></div>
+     <div class="field"><label for="cvVal">${T('Value')}</label><input id="cvVal" type="number" inputmode="decimal" value="1" step="any"></div>
+     <div class="field"><label for="cvFrom">${T('From')}</label><select id="cvFrom">
        ${units.map(u=>`<option value="${u}">${labels[u]||u}</option>`).join('')}</select></div>
-     <div class="field"><label for="cvTo">To</label><select id="cvTo">
+     <div class="field"><label for="cvTo">${T('To')}</label><select id="cvTo">
        ${units.map((u,i)=>`<option value="${u}"${i===1?' selected':''}>${labels[u]||u}</option>`).join('')}</select></div>
-     <div class="btn-row"><button type="button" class="btn btn-ghost" id="cvSwap">⇄ Swap</button></div>`;
+     <div class="btn-row"><button type="button" class="btn btn-ghost" id="cvSwap">⇄ ${T('Swap')}</button></div>`;
     const upd=()=>{const v=parseFloat($('#cvVal').value)||0,from=$('#cvFrom').value,to=$('#cvTo').value;
       const r=C.convert(v,cat,from,to);
       show({main:[num4(v)+' '+(labels[from]||from),num4(r)+' '+(labels[to]||to)],
@@ -635,8 +637,8 @@ function mountResistor(show){
   const tols=[['Gold ±5%',5],['Silver ±10%',10],['Brown ±1%',1],['Red ±2%',2],['None ±20%',20]];
   const sel=(id,label,opts,def)=>`<div class="field"><label for="${id}">${label}</label><select id="${id}">${
     opts.map(o=>`<option value="${o[1]}"${o[1]===def?' selected':''}>${o[0]}</option>`).join('')}</select></div>`;
-  $('#customInputs').innerHTML=sel('rB1','Band 1 (first digit)',colors,1)+sel('rB2','Band 2 (second digit)',colors,0)
-    +sel('rMult','Band 3 (multiplier)',mults,100)+sel('rTol','Band 4 (tolerance)',tols,5);
+  $('#customInputs').innerHTML=sel('rB1',T('Band 1 (first digit)'),colors.map(c=>[T(c[0]),c[1]]),1)+sel('rB2',T('Band 2 (second digit)'),colors.map(c=>[T(c[0]),c[1]]),0)
+    +sel('rMult',T('Band 3 (multiplier)'),mults.map(c=>[T(c[0]),c[1]]),100)+sel('rTol',T('Band 4 (tolerance)'),tols.map(c=>[T(c[0]),c[1]]),5);
   const fmt=ohms=>ohms>=1e6?num2(ohms/1e6)+' MΩ':ohms>=1000?num2(ohms/1000)+' kΩ':num2(ohms)+' Ω';
   const upd=()=>{const val=(+$('#rB1').value*10+ +$('#rB2').value)*parseFloat($('#rMult').value);
     const tol=parseFloat($('#rTol').value);

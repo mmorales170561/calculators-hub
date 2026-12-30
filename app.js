@@ -555,6 +555,7 @@ function mountScientific(show){
     let expr=disp.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
       .replace(/π/g,'PI').replace(/√\(/g,'sqrt(').replace(/x²/g,'^2').replace(/\^/g,'**');
     if(!/^[0-9+\-*/().,%\sA-Za-z]*$/.test(expr))throw new Error('bad chars');
+    if(/[A-Za-z]/.test(expr.replace(/\b(sin|cos|tan|ln|log|sqrt|PI|e)\b/g,'')))throw new Error('bad name');
     const fns={sin:x=>Math.sin(x*Math.PI/180),cos:x=>Math.cos(x*Math.PI/180),tan:x=>Math.tan(x*Math.PI/180),
       ln:Math.log,log:Math.log10,sqrt:Math.sqrt,PI:Math.PI,e:Math.E};
     const val=Function(...Object.keys(fns),'"use strict";return('+expr+')')(...Object.values(fns));

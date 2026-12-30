@@ -33,5 +33,8 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "node seo-build.js",
+  "outputDirectory": ".",
+  "framework": null
 }

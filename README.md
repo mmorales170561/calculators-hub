@@ -42,3 +42,13 @@ node test.js
 ```
 
 Estimates only — not financial, medical, or engineering advice.
+
+## SEO pages
+`node seo-build.js` generates one static landing page per calculator in
+English (`/calc/<id>/`) and Spanish (`/es/calc/<id>/`) from the registry +
+i18n dictionary — unique title/meta, worked example from default inputs,
+how-to steps, method, FAQ, related calculators, canonical/hreflang/OG and
+JSON-LD (WebApplication + FAQPage) — plus hub pages `/calculators/` and
+`/es/calculadoras/`, `sitemap.xml` (368 URLs with hreflang) and `robots.txt`.
+Vercel runs it as the build command; generated output is gitignored.
+Redeploy: `python3 deploy.py`.
